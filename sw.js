@@ -1,5 +1,5 @@
 // Busca primeiro na internet (para pegar atualizações) e usa a cópia guardada quando está sem conexão.
-const CACHE = 'caramelo-quiz-copa-v1';
+const CACHE = 'caramelo-quiz-copa-v2';
 const ARQUIVOS = ['./', 'perguntas.js', 'ingles.js', 'jogo.js', 'caramelo.png', 'caramelo-craque.png', 'desenhos.js', 'fontes/caramelo-paint.woff2', 'manifest.webmanifest', 'icons/caramelo-quiz-copa-192.png',
   'fontes/patrick-hand-latin-400-normal.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS))); });

@@ -628,7 +628,7 @@ function errado(b, zoeira) {
 /* ---------- A cena do Rodrigo: só para quem acerta as 10 ---------- */
 const papel = () => [...Array(46)].map((_, i) => `<i class="papel" style="left:${(i * 37) % 100}%;background:${['#ffd21f', '#0b9a48', '#2563c9', '#e3342f', '#d98c3b'][i % 5]};animation-delay:${(i * 7 % 26) / 10}s;animation-duration:${2.2 + (i % 5) * .35}s"></i>`).join('');
 function festa(fim) {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return fim();
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches; // sem tremores para quem pede menos movimento
   const f = $('festa'), relogio = [], quando = (g, s) => relogio.push(setTimeout(g, s * 1000));
   const acaba = () => { relogio.forEach(clearTimeout); f.hidden = true; f.innerHTML = ''; fim(); };
   f.innerHTML = `<div class="cena"><b class="legenda"></b>
@@ -662,7 +662,7 @@ function festa(fim) {
   diz(5, T`O caramelo ficou BRAVO!`);
   anima('brava', surge, 4.6, .15);
   e('cao').querySelector('img').animate([{ filter: 'none' }, { filter: 'sepia(1) saturate(5) hue-rotate(-38deg)' }], { delay: 4700, duration: 900, fill: 'forwards' });
-  anima('cao', [[0, 0], [-.012, 0, 'rotate(-2deg)'], [.012, 0, 'rotate(2deg)'], [0, 0]], 4.8, .16, { iterations: 11 });
+  if (!calmo) anima('cao', [[0, 0], [-.012, 0, 'rotate(-2deg)'], [.012, 0, 'rotate(2deg)'], [0, 0]], 4.8, .16, { iterations: 11 });
   ['f1', 'f2'].forEach((c, n) => anima(c, [[0, 0, 'scale(.6)', { opacity: 1 }], [n ? .07 : -.07, -.22, 'scale(1.7)', { opacity: 0 }]], 4.9 + n * .1, .65, { iterations: 3, fill: 'none' }));
   quando(() => toca([[110, 90, .5], [120, 80, .6]], 'sawtooth'), 4.8);
   // 4. Sai para buscar a luva de boxe
@@ -677,7 +677,7 @@ function festa(fim) {
   anima('cao', [[0, 0], [-.08, 0, 'rotate(-8deg)'], [.17, -.13, 'rotate(6deg)'], [.17, -.13, 'rotate(6deg)'], [0, 0]], 9.8, 1.1);
   anima('soco', [[0, 0, '', { opacity: 1 }], [-.07, 0, '', { opacity: 1 }], [.1, -.05, 'scale(1.35)', { opacity: 1 }], [.1, -.05, 'scale(1.35)', { opacity: 1 }], [0, 0, '', { opacity: 1 }]], 9.8, 1.1);
   anima('pow', [{ opacity: 1, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.2) rotate(8deg)' }, { opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.1)' }], 10.3, .75);
-  anima('cena', [[0, 0], [.02, .01], [-.02, -.01], [.01, 0], [0, 0]], 10.32, .3);
+  if (!calmo) anima('cena', [[0, 0], [.02, .01], [-.02, -.01], [.01, 0], [0, 0]], 10.32, .3);
   quando(() => { e('legenda').textContent = ''; toca([[200, 40, .25]], 'square'); }, 10.3);
   anima('normal', some, 10.32, .01); anima('ko', surge, 10.32, .01);
   anima('zag', [[0, 0], [.03, -.12, 'rotate(30deg)'], [.05, .06, 'rotate(88deg)'], [.05, .03, 'rotate(82deg)'], [.05, .06, 'rotate(88deg)']], 10.45, .9);
